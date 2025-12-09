@@ -1,0 +1,171 @@
+# API Contracts: Textbook Generation
+
+## Authentication Endpoints
+
+### POST /api/auth/register
+Register a new user and collect profile information
+
+**Request Body**:
+```json
+{
+  "email": "string (required)",
+  "password": "string (required, min 8 chars)",
+  "name": "string (required)",
+  "profile": {
+    "hardware_availability": "enum (none, basic, advanced, professional)",
+    "programming_skill_level": "enum (beginner, intermediate, advanced, expert)",
+    "gpu_ownership": "enum (none, consumer, professional, datacenter)",
+    "robotics_familiarity": "enum (none, basic, intermediate, advanced)",
+    "learning_pace": "enum (slow, normal, fast)"
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "user_id": "UUID",
+  "email": "string",
+  "name": "string",
+  "access_token": "string",
+  "refresh_token": "string"
+}
+```
+
+### POST /api/auth/login
+Authenticate user
+
+**Request Body**:
+```json
+{
+  "email": "string (required)",
+  "password": "string (required)"
+}
+```
+
+**Response**:
+```json
+{
+  "user_id": "UUID",
+  "email": "string",
+  "name": "string",
+  "access_token": "string",
+  "refresh_token": "string"
+}
+```
+
+## Textbook Generation Endpoints
+
+### POST /api/textbooks/generate
+Generate a complete textbook structure
+
+**Request Body**:
+```json
+{
+  "title": "string (required)",
+  "description": "string",
+  "chapters": [
+    {
+      "title": "string (required)",
+      "content": "string (required)",
+      "learning_outcomes": ["string"],
+      "chapter_number": "integer (required)"
+    }
+  ],
+  "include_exercises": "boolean (default: true)",
+  "include_mcqs": "boolean (default: true)",
+  "include_glossary": "boolean (default: true)"
+}
+```
+
+**Response**:
+```json
+{
+  "textbook_id": "UUID",
+  "title": "string",
+  "status": "string (generating, completed, failed)",
+  "download_url": "string (if completed)"
+}
+```
+
+## Chapter Personalization Endpoints
+
+### POST /api/chapters/{chapter_id}/personalize
+Personalize a chapter based on user profile
+
+**Request Body**: (Requires authentication)
+```json
+{
+  "user_id": "UUID"
+}
+```
+
+**Response**:
+```json
+{
+  "chapter_id": "UUID",
+  "personalized_content": "string",
+  "adaptation_notes": ["string"]
+}
+```
+
+## Translation Endpoints
+
+### POST /api/chapters/{chapter_id}/translate
+Translate chapter content to Urdu
+
+**Request Body**:
+```json
+{
+  "target_language": "string (default: ur) (required)"
+}
+```
+
+**Response**:
+```json
+{
+  "chapter_id": "UUID",
+  "translated_content": "string",
+  "language": "string"
+}
+```
+
+## Chatbot Endpoints
+
+### POST /api/chat/{textbook_id}/message
+Send a message to the RAG chatbot for a specific textbook
+
+**Request Body**: (Requires authentication)
+```json
+{
+  "message": "string (required)",
+  "session_id": "UUID (optional, creates new if not provided)"
+}
+```
+
+**Response**:
+```json
+{
+  "session_id": "UUID",
+  "response": "string",
+  "sources": ["string (relevant textbook sections)"]
+}
+```
+
+### GET /api/chat/{textbook_id}/session/{session_id}
+Get chat session history
+
+**Response**:
+```json
+{
+  "session_id": "UUID",
+  "messages": [
+    {
+      "message_id": "UUID",
+      "role": "string (user|assistant)",
+      "content": "string",
+      "timestamp": "datetime"
+    }
+  ]
+}
+```

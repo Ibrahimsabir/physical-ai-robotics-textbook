@@ -1,55 +1,40 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- Added principles: Complete Docusaurus Book Generation, Full-Stack AI-Native Implementation, Authentication & User Profiling, Personalization System, Urdu Translation Engine, Subagents & Skills Architecture
+- Added sections: Technology Stack Requirements, Development Workflow & Deployment
+- Templates requiring updates: ✅ All checked and aligned
+- Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics: From Digital Intelligence to Embodied Systems Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Complete Docusaurus Book Generation
+Every book project must generate a complete Docusaurus structure with /docs, /sidebar.js, /docusaurus.config.js, /src/pages, and /static/img directories; All content must follow Panaversity style and be fully compatible with Docusaurus; Every chapter must include learning outcomes, diagrams, code samples, hands-on exercises, glossary, and MCQs
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Full-Stack AI-Native Implementation
+Every book must include a complete RAG chatbot with FastAPI backend, Qdrant vector store, Neon Postgres for auth and profiles, and React frontend; All components must use OpenAI ChatKit SDK with streaming and tool calling capabilities
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Authentication & User Profiling (NON-NEGOTIABLE)
+Every system must implement Better-Auth with signup forms collecting user background (hardware availability, programming skill level, GPU ownership, robotics familiarity); All user data must be stored in Neon Postgres following GDPR compliance
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Personalization System
+Every chapter must include a '🔧 Personalize This Chapter' button that rewrites content based on user profile (skill level, hardware, learning pace); Backend routes and frontend React components must be generated and integrated with Docusaurus
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Urdu Translation Engine
+Every chapter must include a '🌙 Translate to Urdu' button that sends content to backend for LLM translation and displays output in-place; Backend routes and frontend components must be fully implemented
 
-### [PRINCIPLE_6_NAME]
+### Subagents & Skills Architecture
+At least 4 reusable Claude Code Subagents must be created (Chapter Writer, Code Generator, Diagram Agent, RAG Engineer) plus Skills for extractTopics, summarizeChapter, generateExercises, personalizeContent, and translateToUrdu
 
+## Technology Stack Requirements
+Mandatory technologies: Docusaurus for documentation, FastAPI for backend, Neon Serverless Postgres for database, Qdrant Cloud for vector storage, Better-Auth for authentication, OpenAI ChatKit SDK for chat interface, GitHub Pages for deployment. No alternative technologies without explicit architectural review.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow & Deployment
+Every change must ensure the repo remains buildable; GitHub repo setup with proper structure; Deployment on GitHub Pages or Vercel for frontend, Render/Railway for backend; Connection to Qdrant Cloud & Neon databases; Clean README.md and 90-second demo script preparation required
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+All PRs must verify buildability and Docusaurus compatibility; All chapters must follow Panaversity style; Code must be compatible with provided technology stack; All user profile data must be properly stored in Neon Postgres; Deployment configurations must be validated before merge; Every feature must include proper error handling and observability
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-09 | **Last Amended**: 2025-12-09
